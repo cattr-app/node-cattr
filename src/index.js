@@ -308,6 +308,8 @@ class Cattr {
     if (opts && opts.noPaginate === true)
       headers['X-Paginate'] = 'false';
 
+    headers['X-Requested-With'] = `Cattr-Node/v${process.env.npm_package_version}`;
+
     // Making request
     try {
 
