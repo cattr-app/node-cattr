@@ -1,4 +1,5 @@
 const axios = require('axios');
+const { version } = require('../package.json');
 const ApiError = require('./errors/api');
 const NetworkError = require('./errors/network');
 const CredentialsError = require('./errors/credentials');
@@ -75,7 +76,11 @@ class Cattr {
     /**
      * Axios instance configuration
      */
-    this.axiosConfiguration = new Proxy({}, {
+    this.axiosConfiguration = new Proxy({
+      headers: {
+        'X-Requested-With': `Cattr-Node/v${version}`,
+      },
+    }, {
       set: (obj, prop, value) => {
 
         obj[prop] = value;
@@ -308,8 +313,6 @@ class Cattr {
     if (opts && opts.noPaginate === true)
       headers['X-Paginate'] = 'false';
 
-    headers['X-Requested-With'] = `Cattr-Node/v${process.env.npm_package_version}`;
-
     // Making request
     try {
 
@@ -418,8 +421,6 @@ class Cattr {
 
     if (opts && opts.noPaginate === true)
       headers['X-Paginate'] = 'false';
-
-    headers['X-Requested-With'] = `Cattr-Node/v${process.env.npm_package_version}`;
 
     if (opts && opts.method && [ 'post', 'put', 'patch' ].indexOf(opts.method) === -1)
       throw new TypeError(`Unsupported request method: ${opts.method}`);
